@@ -9,6 +9,7 @@ import {
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
+import React from "react";
 import { getLogType, type LogLine } from "./utils";
 
 interface LogLineProps {
@@ -19,7 +20,7 @@ interface LogLineProps {
 
 const fancyAnsi = new FancyAnsi();
 
-export function TerminalLine({ log, noTimestamp, searchTerm }: LogLineProps) {
+export const TerminalLine = React.memo(function TerminalLine({ log, noTimestamp, searchTerm }: LogLineProps) {
 	const { timestamp, message, rawTimestamp } = log;
 	const { type, variant, color } = getLogType(message);
 
@@ -124,4 +125,4 @@ export function TerminalLine({ log, noTimestamp, searchTerm }: LogLineProps) {
 			</span>
 		</div>
 	);
-}
+});
